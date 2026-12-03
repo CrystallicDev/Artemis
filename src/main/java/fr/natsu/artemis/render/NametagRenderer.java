@@ -88,9 +88,19 @@ public final class NametagRenderer {
 
             int cursorX = startX;
             for (AdventureText.Run run : runs) {
+                font.drawString(run.display, cursorX, lineY, (run.rgb & 0xFFFFFF) | 0x20000000);
+                cursorX += font.getStringWidth(run.display);
+            }
+
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+            GL11.glDepthMask(true);
+            cursorX = startX;
+            for (AdventureText.Run run : runs) {
                 font.drawString(run.display, cursorX, lineY, run.rgb);
                 cursorX += font.getStringWidth(run.display);
             }
+            GL11.glDepthMask(false);
+            GL11.glDisable(GL11.GL_DEPTH_TEST);
         }
 
         GL11.glEnable(GL11.GL_DEPTH_TEST);
