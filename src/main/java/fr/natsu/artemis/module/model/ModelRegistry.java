@@ -13,6 +13,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import fr.natsu.artemis.Artemis;
+import fr.natsu.artemis.PackTextures;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.client.resources.IResource;
@@ -130,6 +131,7 @@ public final class ModelRegistry {
                 new IResourceManagerReloadListener() {
                     @Override
                     public void onResourceManagerReload(IResourceManager manager) {
+                        PackTextures.refresh();
                         reload(manager);
                     }
                 });
@@ -465,7 +467,7 @@ public final class ModelRegistry {
     }
 
     public static ResourceLocation resource(String path) {
-        return new ResourceLocation("minecraft", BASE_PATH + path);
+        return PackTextures.track(new ResourceLocation("minecraft", BASE_PATH + path));
     }
 
     private static String stripDomain(String id) {

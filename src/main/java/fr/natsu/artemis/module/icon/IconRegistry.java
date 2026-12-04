@@ -10,6 +10,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import fr.natsu.artemis.Artemis;
+import fr.natsu.artemis.PackTextures;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.client.resources.IResource;
@@ -104,9 +105,9 @@ public final class IconRegistry {
     private static ResourceLocation resolve(String value) {
         String path = value.endsWith(".png") ? value : value + ".png";
         if (path.indexOf(':') >= 0) {
-            return new ResourceLocation(path);
+            return PackTextures.track(new ResourceLocation(path));
         }
-        return new ResourceLocation("minecraft", BASE_PATH + path);
+        return PackTextures.track(new ResourceLocation("minecraft", BASE_PATH + path));
     }
 
     private static float number(JsonObject object, String key, float fallback) {
