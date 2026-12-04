@@ -1,5 +1,6 @@
 package fr.natsu.artemis.module.model;
 
+import fr.natsu.artemis.PackTextures;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -170,6 +171,11 @@ public final class JemParser {
     }
 
     private static ResourceLocation resolveTexture(String value, String basePath) {
+        ResourceLocation location = resolveTextureLocation(value, basePath);
+        return location == null ? null : PackTextures.track(location);
+    }
+
+    private static ResourceLocation resolveTextureLocation(String value, String basePath) {
         if (value == null || value.isEmpty()) {
             return null;
         }
