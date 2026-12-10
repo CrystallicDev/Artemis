@@ -95,7 +95,8 @@ public final class GlowRenderer {
         outlineFramebuffer.unbindFramebuffer();
 
         GlStateManager.enableFog();
-        GlStateManager.enableBlend();
+        GlStateManager.disableBlend();
+        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
         GlStateManager.enableColorMaterial();
         GlStateManager.depthFunc(515);
         GlStateManager.enableDepth();

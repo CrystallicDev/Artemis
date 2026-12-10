@@ -56,10 +56,7 @@ public final class HologramModule {
                     showBackground = in.readBool();
                     break;
                 case 7: {
-                    List<Run> runs = AdventureText.parse(in.readString());
-                    if (!runs.isEmpty()) {
-                        lines.add(runs);
-                    }
+                    lines.add(AdventureText.parse(in.readString()));
                     break;
                 }
                 default:

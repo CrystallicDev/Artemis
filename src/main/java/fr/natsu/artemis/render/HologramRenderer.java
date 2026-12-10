@@ -17,6 +17,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 public final class HologramRenderer {
 
     private static final float TEXT_SCALE = 0.02666667F;
+    private static final float LINE_SPACING_PX = 0.25F / TEXT_SCALE;
     private static final double MAX_RENDER_DIST_SQ = 16384.0D;
 
     @SubscribeEvent
@@ -48,7 +49,6 @@ public final class HologramRenderer {
 
     private void render(Minecraft mc, FontRenderer font, HologramState.Hologram hologram,
                         double dx, double dy, double dz) {
-        int lineHeight = font.FONT_HEIGHT + 1;
         int count = hologram.lines.size();
 
         GL11.glPushMatrix();
@@ -66,14 +66,16 @@ public final class HologramRenderer {
             GL11.glDisable(GL11.GL_DEPTH_TEST);
         }
 
-        int blockHeight = count * lineHeight;
         for (int i = 0; i < count; i++) {
             List<Run> runs = hologram.lines.get(i);
+            if (runs.isEmpty()) {
+                continue;
+            }
             int width = 0;
             for (Run run : runs) {
                 width += font.getStringWidth(run.display);
             }
-            int lineY = i * lineHeight - blockHeight / 2;
+            int lineY = Math.round((i - (count - 1)) * LINE_SPACING_PX);
             int startX = -width / 2;
 
             if (hologram.showBackground) {
