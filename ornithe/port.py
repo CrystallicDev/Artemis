@@ -30,6 +30,10 @@ FILES = [
     "module/marker/MarkerState.java",
     "module/notification/NotificationModule.java",
     "module/notification/NotificationState.java",
+    "module/coloredfire/ColoredFireModule.java",
+    "module/coloredfire/ColoredFireState.java",
+    "module/limb/LimbModule.java",
+    "module/limb/LimbState.java",
 ]
 
 REPLACEMENTS = [

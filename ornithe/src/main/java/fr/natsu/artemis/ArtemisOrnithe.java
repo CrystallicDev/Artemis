@@ -5,8 +5,10 @@ import org.apache.logging.log4j.Logger;
 
 import fr.natsu.artemis.module.beam.BeamModule;
 import fr.natsu.artemis.module.border.BorderModule;
+import fr.natsu.artemis.module.coloredfire.ColoredFireModule;
 import fr.natsu.artemis.module.cooldown.CooldownModule;
 import fr.natsu.artemis.module.glow.GlowModule;
+import fr.natsu.artemis.module.limb.LimbModule;
 import fr.natsu.artemis.module.hologram.HologramModule;
 import fr.natsu.artemis.module.marker.MarkerModule;
 import fr.natsu.artemis.module.nametag.NametagModule;
@@ -33,6 +35,8 @@ public final class ArtemisOrnithe implements ClientModInitializer {
         TeamModule.register(network);
         MarkerModule.register(network);
         NotificationModule.register(network);
-        LOGGER.info("[Artemis] Ornithe port initialised - 10 Apollo module states + bridge");
+        ColoredFireModule.register(network);
+        LimbModule.register(network);
+        LOGGER.info("[Artemis] Ornithe port initialised - 12 Apollo module states + bridge");
     }
 }
