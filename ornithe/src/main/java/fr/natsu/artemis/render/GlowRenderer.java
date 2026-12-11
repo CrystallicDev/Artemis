@@ -25,6 +25,10 @@ public final class GlowRenderer {
 
     public static boolean isRenderingOutline = false;
 
+    private static final boolean DISABLED = Boolean.getBoolean("artemis.glow.off");
+    private static final boolean FORCED = Boolean.getBoolean("artemis.glow.force");
+
+    private static Boolean swansong;
     private static boolean foundOneToRender = false;
     private static int lastWidth = 0;
     private static int lastHeight = 0;
@@ -62,8 +66,36 @@ public final class GlowRenderer {
     }
 
     public static void render(float tickDelta) {
+        if (DISABLED || !glCompatible()) {
+            return;
+        }
         renderEntitiesToFramebuffer(tickDelta);
         displayFramebuffer();
+    }
+
+    /**
+     * The outline pass needs real legacy GL: under swansong (cera's shader engine, OneClient), the
+     * world lives in its G-buffers, entity draws are deferred into its state graph and our Sobel
+     * composite would paint an opaque quad into its pipeline (verified: full black screen). Until
+     * the glow is reimplemented against that pipeline, it stays off when swansong is present.
+     */
+    private static boolean glCompatible() {
+        if (swansong == null) {
+            boolean present;
+            try {
+                Class.forName("com.ventooth.swansong.shader.ShaderEngine", false,
+                    GlowRenderer.class.getClassLoader());
+                present = true;
+            } catch (Throwable t) {
+                present = false;
+            }
+            swansong = present;
+            if (present && !FORCED) {
+                ArtemisOrnithe.LOGGER.info(
+                    "[Glow] swansong (cera) detected: Apollo glow disabled on this GL pipeline");
+            }
+        }
+        return !swansong || FORCED;
     }
 
     private static void renderEntitiesToFramebuffer(float tickDelta) {
@@ -170,6 +202,7 @@ public final class GlowRenderer {
         GL11.glPopAttrib();
 
         foundOneToRender = false;
+
     }
 
     private static void renderFullscreenQuad(int textureId) {
