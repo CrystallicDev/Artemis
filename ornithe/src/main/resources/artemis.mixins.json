@@ -4,10 +4,12 @@
   "package": "fr.natsu.artemis.mixin",
   "compatibilityLevel": "JAVA_8",
   "client": [
+    "AbstractArmorLayerMixin",
     "ClientPlayNetworkHandlerMixin",
     "EntityRenderDispatcherAccessor",
     "GameGuiMixin",
     "GameRendererMixin",
+    "ItemRendererMixin",
     "LivingEntityRendererMixin",
     "WorldRendererMixin"
   ],
