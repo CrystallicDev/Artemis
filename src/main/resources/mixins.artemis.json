@@ -18,7 +18,6 @@
     "MixinGuiContainer",
     "MixinGuiScreen",
     "MixinFontRenderer",
-    "MixinFontRendererLunar",
     "MixinS3EPacketTeams"
   ],
   "mixins": [

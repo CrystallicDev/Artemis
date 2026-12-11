@@ -50,7 +50,6 @@ public final class ColoredFireModule {
         }
         if (player != null && argb != null) {
             ColoredFireState.override(player, argb);
-            Artemis.LOGGER.info("[ColoredFire] override {} #{}", player, String.format("%06X", argb & 0xFFFFFF));
         }
     }
 
@@ -67,12 +66,10 @@ public final class ColoredFireModule {
         }
         if (player != null) {
             ColoredFireState.reset(player);
-            Artemis.LOGGER.info("[ColoredFire] reset {}", player);
         }
     }
 
     private static void onResetAll(Any message) {
         ColoredFireState.resetAll();
-        Artemis.LOGGER.info("[ColoredFire] reset all");
     }
 }

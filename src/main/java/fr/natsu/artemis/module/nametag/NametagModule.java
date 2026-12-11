@@ -72,7 +72,6 @@ public final class NametagModule {
             return;
         }
         NametagState.override(player, lines);
-        Artemis.LOGGER.info("[Nametag] override {} ({} line(s))", player, lines.size());
     }
 
     private static void onReset(Any message) throws Exception {
@@ -89,13 +88,11 @@ public final class NametagModule {
 
         if (player != null) {
             NametagState.reset(player);
-            Artemis.LOGGER.info("[Nametag] reset {}", player);
         }
     }
 
     private static void onResetAll(Any message) {
         NametagState.resetAll();
-        Artemis.LOGGER.info("[Nametag] reset all");
     }
 
     private static void parseComponent(ByteString data, int inheritedRgb, String inheritedCodes,

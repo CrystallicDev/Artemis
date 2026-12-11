@@ -127,7 +127,6 @@ public final class Artemis {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        MixinAudit.report();
         LOGGER.info("[Artemis] postInit - ready");
     }
 }

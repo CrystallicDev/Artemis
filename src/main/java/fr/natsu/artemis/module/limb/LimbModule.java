@@ -40,7 +40,6 @@ public final class LimbModule {
         UUID player = uuid(parsed);
         if (player != null) {
             LimbState.hideArmor(player, (int) parsed[2]);
-            Artemis.LOGGER.info("[Limb] hide armor {} mask={}", player, Integer.toBinaryString((int) parsed[2]));
         }
     }
 
@@ -49,7 +48,6 @@ public final class LimbModule {
         UUID player = uuid(parsed);
         if (player != null) {
             LimbState.resetArmor(player, (int) parsed[2]);
-            Artemis.LOGGER.info("[Limb] reset armor {} mask={}", player, Integer.toBinaryString((int) parsed[2]));
         }
     }
 
@@ -58,7 +56,6 @@ public final class LimbModule {
         UUID player = uuid(parsed);
         if (player != null) {
             LimbState.hide(player, (int) parsed[2]);
-            Artemis.LOGGER.info("[Limb] hide {} mask={}", player, Integer.toBinaryString((int) parsed[2]));
         }
     }
 
@@ -67,7 +64,6 @@ public final class LimbModule {
         UUID player = uuid(parsed);
         if (player != null) {
             LimbState.reset(player, (int) parsed[2]);
-            Artemis.LOGGER.info("[Limb] reset {} mask={}", player, Integer.toBinaryString((int) parsed[2]));
         }
     }
 

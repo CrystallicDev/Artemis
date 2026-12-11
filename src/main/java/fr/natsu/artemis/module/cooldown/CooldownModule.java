@@ -78,8 +78,6 @@ public final class CooldownModule {
         }
 
         CooldownState.display(name, durationMillis, icon, circleStart, circleEnd, circleEdge, textColor);
-        Artemis.LOGGER.info("[Cooldown] display '{}' {}ms icon={}", name, durationMillis,
-            icon == null ? "none" : icon.getItem());
     }
 
     private static void onRemove(Any message) throws Exception {
@@ -95,13 +93,11 @@ public final class CooldownModule {
         }
         if (name != null) {
             CooldownState.remove(name);
-            Artemis.LOGGER.info("[Cooldown] remove '{}'", name);
         }
     }
 
     private static void onResetAll(Any message) {
         CooldownState.resetAll();
-        Artemis.LOGGER.info("[Cooldown] reset all");
     }
 
     private static ItemStack parseIcon(ByteString data) throws Exception {

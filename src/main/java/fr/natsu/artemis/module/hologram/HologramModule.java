@@ -69,7 +69,6 @@ public final class HologramModule {
         }
         HologramState.display(id, new HologramState.Hologram(
             loc[0], loc[1], loc[2], lines, showThroughWalls, showShadow, showBackground));
-        Artemis.LOGGER.info("[Hologram] display '{}' ({}, {}, {}) lines={}", id, loc[0], loc[1], loc[2], lines.size());
     }
 
     private static void onRemove(Any message) throws Exception {
@@ -85,13 +84,11 @@ public final class HologramModule {
         }
         if (id != null) {
             HologramState.remove(id);
-            Artemis.LOGGER.info("[Hologram] remove '{}'", id);
         }
     }
 
     private static void onReset(Any message) {
         HologramState.resetAll();
-        Artemis.LOGGER.info("[Hologram] reset");
     }
 
     private static double[] parseLocation(ByteString data) throws Exception {

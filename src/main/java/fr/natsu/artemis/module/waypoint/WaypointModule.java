@@ -87,20 +87,17 @@ public final class WaypointModule {
         WaypointState.display(new WaypointState.Waypoint(
             name, loc[0], loc[1], loc[2], color, showBeam, highlightBlock, lineWidth,
             style[0], style[1], hidden));
-        Artemis.LOGGER.info("[Waypoint] display '{}' ({}, {}, {}) beam={}", name, loc[0], loc[1], loc[2], showBeam);
     }
 
     private static void onRemove(Any message) throws Exception {
         String name = readName(message);
         if (name != null) {
             WaypointState.remove(name);
-            Artemis.LOGGER.info("[Waypoint] remove '{}'", name);
         }
     }
 
     private static void onReset(Any message) {
         WaypointState.resetAll();
-        Artemis.LOGGER.info("[Waypoint] reset");
     }
 
     private static void onShow(Any message) throws Exception {

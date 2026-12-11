@@ -50,7 +50,6 @@ public final class GlintTexture {
             }
 
             location = mc.getTextureManager().getDynamicTextureLocation("artemis_glint", new DynamicTexture(out));
-            Artemis.LOGGER.info("[Glint] alpha texture generated ({}x{})", width, height);
         } catch (Exception e) {
             Artemis.LOGGER.error("[Glint] failed to generate the alpha texture, falling back to vanilla", e);
             location = VANILLA_GLINT;

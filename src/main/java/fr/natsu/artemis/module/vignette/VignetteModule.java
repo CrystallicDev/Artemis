@@ -53,11 +53,9 @@ public final class VignetteModule {
         }
 
         VignetteState.display(new ResourceLocation(location), opacity);
-        Artemis.LOGGER.info("[Vignette] display '{}' opacity={}", location, opacity);
     }
 
     private static void onReset(Any message) {
         VignetteState.reset();
-        Artemis.LOGGER.info("[Vignette] reset");
     }
 }

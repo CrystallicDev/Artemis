@@ -83,8 +83,6 @@ public final class MarkerModule {
         MarkerState.display(new MarkerState.Marker(id, ownerName, loc[0], loc[1], loc[2], type, iconColor,
             target, (Integer) style[0], (Integer) style[1], (Integer) style[2], (Integer) style[3],
             (Integer) style[4], (Boolean) style[5], (Float) style[6]));
-        Artemis.LOGGER.info("[Marker] display '{}' type={} target={} ({}, {}, {})",
-            id, type, target.type, loc[0], loc[1], loc[2]);
     }
 
     private static void onRemove(Any message) throws Exception {
@@ -100,13 +98,11 @@ public final class MarkerModule {
         }
         if (id != null) {
             MarkerState.remove(id);
-            Artemis.LOGGER.info("[Marker] remove '{}'", id);
         }
     }
 
     private static void onReset(Any message) {
         MarkerState.resetAll();
-        Artemis.LOGGER.info("[Marker] reset");
     }
 
     private static int[] parseFlag(ByteString data) throws Exception {

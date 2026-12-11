@@ -54,12 +54,10 @@ public final class TeamModule {
         }
 
         TeamState.update(members);
-        Artemis.LOGGER.info("[TeamView] {} teammate(s)", members.size());
     }
 
     private static void onReset(Any message) {
         TeamState.reset();
-        Artemis.LOGGER.info("[TeamView] reset");
     }
 
     private static TeamState.Member parseMember(ByteString data) throws Exception {

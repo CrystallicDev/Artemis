@@ -53,8 +53,6 @@ public final class BeamModule {
             return;
         }
         BeamState.display(id, new BeamState.Beam(loc[0], loc[1], loc[2], color));
-        Artemis.LOGGER.info("[Beam] display '{}' ({}, {}, {}) color={}", id, loc[0], loc[1], loc[2],
-            String.format("#%06X", color & 0xFFFFFF));
     }
 
     private static void onRemove(Any message) throws Exception {
@@ -70,13 +68,11 @@ public final class BeamModule {
         }
         if (id != null) {
             BeamState.remove(id);
-            Artemis.LOGGER.info("[Beam] remove '{}'", id);
         }
     }
 
     private static void onReset(Any message) {
         BeamState.resetAll();
-        Artemis.LOGGER.info("[Beam] reset");
     }
 
     private static int[] parseBlockLocation(ByteString data) throws Exception {

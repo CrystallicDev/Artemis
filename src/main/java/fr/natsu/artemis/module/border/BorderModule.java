@@ -61,9 +61,6 @@ public final class BorderModule {
             return;
         }
         BorderState.display(id, bounds[0], bounds[1], bounds[2], bounds[3], color, canShrinkOrExpand, durationTicks);
-        Artemis.LOGGER.info("[Border] display '{}' ({}, {}) -> ({}, {}) color={} anim={}",
-            id, bounds[0], bounds[1], bounds[2], bounds[3], String.format("#%06X", color & 0xFFFFFF),
-            canShrinkOrExpand && durationTicks > 0);
     }
 
     private static void onRemove(Any message) throws Exception {
@@ -79,13 +76,11 @@ public final class BorderModule {
         }
         if (id != null) {
             BorderState.remove(id);
-            Artemis.LOGGER.info("[Border] remove '{}'", id);
         }
     }
 
     private static void onReset(Any message) {
         BorderState.resetAll();
-        Artemis.LOGGER.info("[Border] reset");
     }
 
     private static double[] parseCuboid2D(ByteString data) throws Exception {

@@ -87,9 +87,6 @@ public final class ModelAnimator {
         if (matched == 0) {
             Artemis.LOGGER.warn("[Model] animation '{}' matched 0 of {} bone(s): no part id matches",
                 animation.name(), total);
-        } else {
-            Artemis.LOGGER.info("[Model] animation '{}' bound to {}/{} bone(s)",
-                animation.name(), matched, total);
         }
         if (!missing.isEmpty()) {
             Artemis.LOGGER.warn("[Model] unmatched animation bone(s): {}",

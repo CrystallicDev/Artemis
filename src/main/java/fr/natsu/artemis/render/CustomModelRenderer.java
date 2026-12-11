@@ -130,7 +130,6 @@ public final class CustomModelRenderer {
 
     @SubscribeEvent
     public void onRenderLiving(RenderLivingEvent.Pre<EntityLivingBase> event) {
-        EntityStateProbe.sample(event.entity);
         if (ModelRegistry.isEmpty()) {
             return;
         }

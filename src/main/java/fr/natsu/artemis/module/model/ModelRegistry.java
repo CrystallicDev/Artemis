@@ -135,8 +135,6 @@ public final class ModelRegistry {
                         reload(manager);
                     }
                 });
-            Artemis.LOGGER.info("[Model] reload listener registered on {}",
-                resourceManager.getClass().getSimpleName());
         } else {
             Artemis.LOGGER.warn("[Model] resource manager is not reloadable ({}), loading once",
                 resourceManager.getClass().getSimpleName());
@@ -214,12 +212,8 @@ public final class ModelRegistry {
         Artemis.LOGGER.info("[Model] loaded {} entity, {} item, {} boss bar override(s)",
             ENTITY_ENTRIES.size(), ITEM_ENTRIES.size(), BOSSBAR_ENTRIES.size());
         for (Entry entry : ENTITY_ENTRIES) {
-            Artemis.LOGGER.info("[Model]   entity model={} entity={} name={}",
-                entry.modelPath, entry.entityId, entry.name);
         }
         for (ItemEntry entry : ITEM_ENTRIES) {
-            Artemis.LOGGER.info("[Model]   item model={} item={} name={} attach={}",
-                entry.modelPath, entry.itemId, entry.name, entry.attach);
         }
     }
 
@@ -455,9 +449,6 @@ public final class ModelRegistry {
             if (animation == null) {
                 Artemis.LOGGER.warn("[Model] animation '{}' not found in {}", wantedName, animationPath);
             } else {
-                Artemis.LOGGER.info("[Model] loaded animation '{}' ({}s, loop={}, {} bones) from {}",
-                    animation.name(), animation.length(), animation.loop(),
-                    animation.boneNames().size(), animationPath);
             }
         } catch (Exception e) {
             Artemis.LOGGER.error("[Model] could not load animation {}", animationPath, e);

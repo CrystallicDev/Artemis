@@ -58,8 +58,6 @@ public final class GlowModule {
 
         if (player != null) {
             GlowState.override(player, argb);
-            Artemis.LOGGER.info("[Glow] override {} color={}", player,
-                argb == null ? "default" : String.format("#%06X", argb & 0xFFFFFF));
         }
     }
 
@@ -77,12 +75,10 @@ public final class GlowModule {
 
         if (player != null) {
             GlowState.reset(player);
-            Artemis.LOGGER.info("[Glow] reset {}", player);
         }
     }
 
     private static void onResetAll(Any message) {
         GlowState.resetAll();
-        Artemis.LOGGER.info("[Glow] reset all");
     }
 }

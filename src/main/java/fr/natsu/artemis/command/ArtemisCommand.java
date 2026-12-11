@@ -32,7 +32,6 @@ public final class ArtemisCommand extends CommandBase {
 
     @Override
     public void processCommand(ICommandSender sender, String[] args) {
-        Artemis.LOGGER.info("[Config] /artemis command received");
         ArtemisGuiController.requestOpenConfig();
     }
 }

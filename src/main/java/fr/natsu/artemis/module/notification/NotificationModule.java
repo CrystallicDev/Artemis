@@ -88,13 +88,10 @@ public final class NotificationModule {
 
         NotificationState.add(new NotificationState.Notification(
             titleLines, descriptionLines, itemIcon, textureIcon, System.currentTimeMillis(), lifetime));
-        Artemis.LOGGER.info("[Notification] display title='{}' ({}ms)",
-            plainTitle == null ? (titleJson.isEmpty() ? "" : titleJson.get(0)) : plainTitle, lifetime);
     }
 
     private static void onReset(Any message) {
         NotificationState.resetAll();
-        Artemis.LOGGER.info("[Notification] reset");
     }
 
     private static List<List<Run>> buildLines(List<String> jsonLines, String plain, int plainRgb) {

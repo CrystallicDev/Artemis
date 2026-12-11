@@ -40,7 +40,6 @@ public final class ApolloNetwork {
 
     public void register(String messageType, ApolloPacketHandler handler) {
         this.handlers.put(messageType, handler);
-        Artemis.LOGGER.info("[Apollo] handler registered for {}", messageType);
     }
 
     public void setLogAllIncoming(boolean logAllIncoming) {
@@ -54,7 +53,6 @@ public final class ApolloNetwork {
 
     @SubscribeEvent
     public void onDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
-        Artemis.LOGGER.info("[Apollo] disconnected from the server");
     }
 
     private void sendChannelRegistration(NetworkManager manager) {
@@ -68,8 +66,6 @@ public final class ApolloNetwork {
         PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
         buffer.writeBytes(channels.getBytes(StandardCharsets.UTF_8));
         manager.sendPacket(new C17PacketCustomPayload(ApolloProtocol.REGISTER_CHANNEL, buffer));
-        Artemis.LOGGER.info("[Apollo] announced channels to the server: {}",
-            channels.replace(REGISTER_SEPARATOR, ", "));
     }
 
     public boolean handleIncomingIfOwned(byte[] payload) {
@@ -86,7 +82,6 @@ public final class ApolloNetwork {
         String type = ApolloProtocol.messageType(any.getTypeUrl());
         if (!type.startsWith(GlowModule.MESSAGE_PREFIX) && !type.startsWith(VignetteModule.MESSAGE_PREFIX)) {
             if (this.passedToLunar.add(type)) {
-                Artemis.LOGGER.info("[Apollo] left to Lunar Client: {}", type);
             }
             return false;
         }
@@ -106,7 +101,6 @@ public final class ApolloNetwork {
         String type = ApolloProtocol.messageType(any.getTypeUrl());
 
         if (this.logAllIncoming) {
-            Artemis.LOGGER.info("[Apollo] received {} ({} bytes)", type, payload.length);
         }
 
         ApolloPacketHandler handler = this.handlers.get(type);
