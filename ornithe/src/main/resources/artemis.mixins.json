@@ -7,11 +7,13 @@
     "AbstractArmorLayerMixin",
     "ClientPlayNetworkHandlerMixin",
     "EntityMixin",
+    "EntityRendererMixin",
     "EntityRenderDispatcherAccessor",
     "GameGuiMixin",
     "GameRendererMixin",
     "ItemRendererMixin",
     "LivingEntityRendererMixin",
+    "PlayerModelMixin",
     "WorldRendererMixin"
   ],
   "injectors": {
