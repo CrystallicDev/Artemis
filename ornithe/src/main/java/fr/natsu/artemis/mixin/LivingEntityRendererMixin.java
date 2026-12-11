@@ -22,6 +22,10 @@ public abstract class LivingEntityRendererMixin {
         method = "renderNameTag(Lnet/minecraft/entity/living/LivingEntity;DDD)V",
         at = @At("HEAD"), cancellable = true)
     private void artemis$apolloNametag(LivingEntity entity, double x, double y, double z, CallbackInfo ci) {
+        if (artemis$solidRenderActive()) {
+            ci.cancel();
+            return;
+        }
         if (NametagRenderer.tryRender(entity, x, y, z)) {
             ci.cancel();
         }
