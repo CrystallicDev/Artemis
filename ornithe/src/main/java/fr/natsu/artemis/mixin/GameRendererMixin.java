@@ -8,6 +8,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fr.natsu.artemis.render.BeamRenderer;
 import fr.natsu.artemis.render.BorderRenderer;
 import fr.natsu.artemis.render.HologramRenderer;
+import fr.natsu.artemis.render.MarkerRenderer;
+import fr.natsu.artemis.render.TeamRenderer;
 import fr.natsu.artemis.render.WaypointRenderer;
 import net.minecraft.client.render.GameRenderer;
 
@@ -28,6 +30,8 @@ public abstract class GameRendererMixin {
         BeamRenderer.render();
         BorderRenderer.render();
         WaypointRenderer.render();
+        MarkerRenderer.render();
+        TeamRenderer.render(tickDelta);
         HologramRenderer.render();
     }
 }
