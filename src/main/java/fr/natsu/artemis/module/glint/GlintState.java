@@ -21,9 +21,14 @@ public final class GlintState {
     }
 
     public static boolean hasGlint(ItemStack stack) {
-        if (LunarHost.isLunar()) {
-            return false;
-        }
+        return !LunarHost.isLunar() && hasArmorGlint(stack);
+    }
+
+    /**
+     * Same tag lookup without the Lunar exclusion: Lunar colors the glint of items itself but
+     * never the one of worn armor, so the armor layer tint stays ours even under Lunar.
+     */
+    public static boolean hasArmorGlint(ItemStack stack) {
         if (stack == null || !stack.hasTagCompound()) {
             return false;
         }

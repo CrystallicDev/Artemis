@@ -11,6 +11,7 @@
     "MixinEntityRenderer",
     "MixinRendererLivingEntity",
     "MixinRendererLivingEntityLunar",
+    "MixinLayerArmorBase",
     "MixinRenderItem",
     "MixinRenderFire",
     "MixinModelPlayer",
