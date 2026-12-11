@@ -150,6 +150,8 @@ public final class GlowRenderer {
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 
+        // Polydium garde parfois un programme lie entre deux passes : on restaure le SIEN, pas 0.
+        int previousProgram = GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);
         outlineShader.bind();
         GL20.glUniform1i(outlineShader.getUniform("texture"), 0);
         int resolutionUniform = outlineShader.getUniform("resolution");
@@ -159,7 +161,7 @@ public final class GlowRenderer {
 
         renderFullscreenQuad(outlineFramebuffer.getFramebufferTexture());
 
-        outlineShader.unbind();
+        GL20.glUseProgram(previousProgram);
 
         GL11.glMatrixMode(GL11.GL_PROJECTION);
         GL11.glPopMatrix();

@@ -70,6 +70,10 @@ public final class GlowFramebuffer {
         // GlStateManager.clearColor(couleur du ciel) est saute alors que GL est a noir -> ciel qui clignote.
         GlStateManager.viewport(0, 0, this.width, this.height);
         GlStateManager.clearColor(0.0F, 0.0F, 0.0F, 0.0F);
+        // ET en brut : argentum (Polydium) change la couleur de clear hors du cache ; si le cache
+        // croit deja etre a (0,0,0,0), l'appel au-dessus ne part pas et le FBO se viderait en NOIR
+        // OPAQUE -> composite = ecran noir. Les deux appels gardent cache et GL reel alignes.
+        GL11.glClearColor(0.0F, 0.0F, 0.0F, 0.0F);
         // Le clear lui-meme reste brut : si un cache de clear est actif ailleurs, le FBO ne serait
         // plus jamais vide -> contours qui s'accumulent sur tout l'ecran.
         GL11.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
