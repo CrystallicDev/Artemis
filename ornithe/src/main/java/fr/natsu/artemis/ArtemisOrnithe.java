@@ -14,6 +14,7 @@ import fr.natsu.artemis.module.marker.MarkerModule;
 import fr.natsu.artemis.module.nametag.NametagModule;
 import fr.natsu.artemis.module.notification.NotificationModule;
 import fr.natsu.artemis.module.team.TeamModule;
+import fr.natsu.artemis.module.vignette.VignetteModule;
 import fr.natsu.artemis.module.waypoint.WaypointModule;
 import fr.natsu.artemis.net.ApolloBridge;
 import net.fabricmc.api.ClientModInitializer;
@@ -33,6 +34,7 @@ public final class ArtemisOrnithe implements ClientModInitializer {
         BorderModule.register(network);
         CooldownModule.register(network);
         TeamModule.register(network);
+        VignetteModule.register(network);
         MarkerModule.register(network);
         NotificationModule.register(network);
         ColoredFireModule.register(network);

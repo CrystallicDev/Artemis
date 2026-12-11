@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fr.natsu.artemis.render.BeamRenderer;
 import fr.natsu.artemis.render.BorderRenderer;
 import fr.natsu.artemis.render.HologramRenderer;
+import fr.natsu.artemis.render.LightningRenderer;
 import fr.natsu.artemis.render.MarkerRenderer;
 import fr.natsu.artemis.render.TeamRenderer;
 import fr.natsu.artemis.render.WaypointRenderer;
@@ -33,5 +34,6 @@ public abstract class GameRendererMixin {
         MarkerRenderer.render();
         TeamRenderer.render(tickDelta);
         HologramRenderer.render();
+        LightningRenderer.render(tickDelta);
     }
 }

@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import fr.natsu.artemis.module.lightning.ArtemisLightning;
 import fr.natsu.artemis.net.ApolloBridge;
 import fr.natsu.artemis.net.ApolloProtocol;
 import net.minecraft.client.network.handler.ClientPlayNetworkHandler;
@@ -26,12 +27,18 @@ public abstract class ClientPlayNetworkHandlerMixin {
 
     @Inject(method = "handleCustomPayload", at = @At("TAIL"))
     private void artemis$apolloPayload(CustomPayloadS2CPacket packet, CallbackInfo ci) {
-        if (!ApolloProtocol.CHANNEL.equals(packet.getChannel())) {
-            return;
+        String channel = packet.getChannel();
+        if (ApolloProtocol.CHANNEL.equals(channel)) {
+            ApolloBridge.getInstance().handleIncoming(artemis$bytes(packet));
+        } else if (ArtemisLightning.CHANNEL.equals(channel)) {
+            ArtemisLightning.handleIncoming(artemis$bytes(packet));
         }
+    }
+
+    private static byte[] artemis$bytes(CustomPayloadS2CPacket packet) {
         PacketByteBuf data = packet.getData();
         byte[] bytes = new byte[data.readableBytes()];
         data.getBytes(data.readerIndex(), bytes);
-        ApolloBridge.getInstance().handleIncoming(bytes);
+        return bytes;
     }
 }

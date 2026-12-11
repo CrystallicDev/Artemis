@@ -8,6 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.google.protobuf.Any;
 
 import fr.natsu.artemis.ArtemisOrnithe;
+import fr.natsu.artemis.module.lightning.ArtemisLightning;
 import io.netty.buffer.Unpooled;
 import net.minecraft.client.network.handler.ClientPlayNetworkHandler;
 import net.minecraft.network.PacketByteBuf;
@@ -41,7 +42,8 @@ public final class ApolloBridge {
     /** Announces the Apollo channel after login, so the server starts sending module messages. */
     public void announceChannels(ClientPlayNetworkHandler handler) {
         PacketByteBuf buffer = new PacketByteBuf(Unpooled.buffer());
-        buffer.writeBytes(ApolloProtocol.CHANNEL.getBytes(StandardCharsets.UTF_8));
+        String channels = String.join(REGISTER_SEPARATOR, ApolloProtocol.CHANNEL, ArtemisLightning.CHANNEL);
+        buffer.writeBytes(channels.getBytes(StandardCharsets.UTF_8));
         handler.sendPacket(new CustomPayloadC2SPacket(ApolloProtocol.REGISTER_CHANNEL, buffer));
         ArtemisOrnithe.LOGGER.info("[Apollo] channel announced to the server");
         this.unhandled.clear();

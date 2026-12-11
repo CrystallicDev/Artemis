@@ -11,9 +11,11 @@
     "EntityRenderDispatcherAccessor",
     "GameGuiMixin",
     "GameRendererMixin",
+    "InventoryMenuScreenMixin",
     "ItemRendererMixin",
     "LivingEntityRendererMixin",
     "PlayerModelMixin",
+    "ScreenMixin",
     "WorldRendererMixin"
   ],
   "injectors": {

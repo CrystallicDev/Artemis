@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fr.natsu.artemis.render.BossBarRenderer;
 import fr.natsu.artemis.render.CooldownRenderer;
 import fr.natsu.artemis.render.NotificationRenderer;
+import fr.natsu.artemis.render.VignetteRenderer;
 import net.minecraft.client.gui.GameGui;
 
 /** End of the HUD render, where Forge fires RenderGameOverlayEvent.Post ALL. */
@@ -16,6 +17,7 @@ public abstract class GameGuiMixin {
 
     @Inject(method = "render(F)V", at = @At("TAIL"))
     private void artemis$renderHud(float tickDelta, CallbackInfo ci) {
+        VignetteRenderer.render();
         CooldownRenderer.render();
         NotificationRenderer.render();
     }
