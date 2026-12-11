@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import fr.natsu.artemis.module.glow.GlowState;
+import fr.natsu.artemis.render.CustomModelRenderer;
 import fr.natsu.artemis.render.NametagRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.entity.LivingEntityRenderer;
@@ -34,6 +35,17 @@ public abstract class LivingEntityRendererMixin {
     private static boolean artemis$solidRenderActive() {
         return ((EntityRenderDispatcherAccessor) Minecraft.getInstance().getEntityRenderDispatcher())
             .artemis$solidRender();
+    }
+
+    /** Entities with a JEM override are drawn by Artemis instead of their vanilla model. */
+    @Inject(
+        method = "render(Lnet/minecraft/entity/living/LivingEntity;DDDFF)V",
+        at = @At("HEAD"), cancellable = true)
+    private void artemis$customModel(LivingEntity entity, double x, double y, double z,
+            float yaw, float tickDelta, CallbackInfo ci) {
+        if (!artemis$solidRenderActive() && CustomModelRenderer.tryRender(entity, x, y, z, tickDelta)) {
+            ci.cancel();
+        }
     }
 
     /** During the glow outline pass, players that do not glow are skipped entirely. */

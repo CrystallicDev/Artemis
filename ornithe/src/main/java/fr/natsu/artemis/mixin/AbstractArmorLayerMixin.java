@@ -8,6 +8,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import fr.natsu.artemis.module.glint.GlintState;
+import fr.natsu.artemis.module.limb.LimbState;
+import fr.natsu.artemis.module.model.ModelRegistry;
+import fr.natsu.artemis.render.JemItemRenderer;
+import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
 import net.minecraft.client.render.platform.GlStateManager;
 import net.minecraft.entity.living.LivingEntity;
@@ -28,10 +32,19 @@ public abstract class AbstractArmorLayerMixin {
 
     @Inject(
         method = "renderArmor(Lnet/minecraft/entity/living/LivingEntity;FFFFFFFI)V",
-        at = @At("HEAD"))
+        at = @At("HEAD"), cancellable = true)
     private void artemis$captureStack(LivingEntity entity, float limbSwing, float limbSwingAmount,
             float tickDelta, float age, float yaw, float pitch, float scale, int slot, CallbackInfo ci) {
-        artemis$glintStack = this.getArmor(entity, slot);
+        ItemStack stack = this.getArmor(entity, slot);
+        artemis$glintStack = stack;
+        if (entity instanceof PlayerEntity
+            && (LimbState.armorMaskOrZero(entity.getUuid()) & LimbState.bit(5 - slot)) != 0) {
+            ci.cancel();
+            return;
+        }
+        if (stack != null && ModelRegistry.hasItems() && JemItemRenderer.renderArmor(entity, stack, slot)) {
+            ci.cancel();
+        }
     }
 
     @Redirect(

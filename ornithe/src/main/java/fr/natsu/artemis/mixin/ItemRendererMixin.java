@@ -8,6 +8,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import fr.natsu.artemis.module.glint.GlintState;
+import fr.natsu.artemis.module.model.ModelRegistry;
+import fr.natsu.artemis.render.JemItemRenderer;
 import net.minecraft.client.render.entity.ItemRenderer;
 import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.item.ItemStack;
@@ -27,9 +29,12 @@ public abstract class ItemRendererMixin {
 
     @Inject(
         method = "renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/BakedModel;)V",
-        at = @At("HEAD"))
+        at = @At("HEAD"), cancellable = true)
     private void artemis$captureStack(ItemStack stack, BakedModel model, CallbackInfo ci) {
         artemis$glintStack = stack;
+        if (stack != null && ModelRegistry.hasItems() && JemItemRenderer.renderHeld(stack)) {
+            ci.cancel();
+        }
     }
 
     @Redirect(

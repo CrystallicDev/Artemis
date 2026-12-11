@@ -6,6 +6,7 @@
   "client": [
     "AbstractArmorLayerMixin",
     "ClientPlayNetworkHandlerMixin",
+    "EntityMixin",
     "EntityRenderDispatcherAccessor",
     "GameGuiMixin",
     "GameRendererMixin",

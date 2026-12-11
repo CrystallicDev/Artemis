@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import fr.natsu.artemis.render.BossBarRenderer;
 import fr.natsu.artemis.render.CooldownRenderer;
 import fr.natsu.artemis.render.NotificationRenderer;
 import net.minecraft.client.gui.GameGui;
@@ -17,5 +18,12 @@ public abstract class GameGuiMixin {
     private void artemis$renderHud(float tickDelta, CallbackInfo ci) {
         CooldownRenderer.render();
         NotificationRenderer.render();
+    }
+
+    @Inject(method = "renderBossBars()V", at = @At("HEAD"), cancellable = true)
+    private void artemis$customBossBar(CallbackInfo ci) {
+        if (BossBarRenderer.tryRender()) {
+            ci.cancel();
+        }
     }
 }

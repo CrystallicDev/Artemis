@@ -34,6 +34,13 @@ FILES = [
     "module/coloredfire/ColoredFireState.java",
     "module/limb/LimbModule.java",
     "module/limb/LimbState.java",
+    "module/model/JemAnimation.java",
+    "module/model/AnimationLoader.java",
+    "module/model/ModelAnimator.java",
+    "module/model/JemBox.java",
+    "module/model/JemParser.java",
+    "module/model/JemModel.java",
+    "module/model/JemPart.java",
 ]
 
 REPLACEMENTS = [
@@ -46,6 +53,10 @@ REPLACEMENTS = [
     ("Item.getItemById(", "Item.byId("),
     ("import net.minecraft.util.ResourceLocation;", "import net.minecraft.resource.Identifier;"),
     ("ResourceLocation", "Identifier"),
+    ("import net.minecraft.client.renderer.GlStateManager;", "import net.minecraft.client.render.platform.GlStateManager;"),
+    ("GlStateManager.color(", "GlStateManager.color4f("),
+    ("Minecraft.getMinecraft()", "Minecraft.getInstance()"),
+    (".bindTexture(", ".bind("),
 ]
 
 

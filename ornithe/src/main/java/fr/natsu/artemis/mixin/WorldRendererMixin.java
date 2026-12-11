@@ -7,9 +7,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import fr.natsu.artemis.module.glow.GlowState;
+import fr.natsu.artemis.render.CustomModelRenderer;
+import net.minecraft.client.render.Culler;
 import net.minecraft.client.render.PostChain;
 import net.minecraft.client.render.pipeline.RenderTarget;
 import net.minecraft.client.render.world.WorldRenderer;
+import net.minecraft.entity.Entity;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * The Apollo glow rides vanilla 1.8.9's own entity outline pipeline (the spectator one, with the
@@ -23,6 +27,23 @@ public abstract class WorldRendererMixin {
 
     @Shadow private RenderTarget entityOutlineRenderTarget;
     @Shadow private PostChain entityOutline;
+
+    @Inject(
+        method = "renderEntities(Lnet/minecraft/entity/Entity;Lnet/minecraft/client/render/Culler;F)V",
+        at = @At("HEAD"))
+    private void artemis$beginEntityFrame(Entity camera, Culler culler, float tickDelta, CallbackInfo ci) {
+        CustomModelRenderer.beginFrame();
+    }
+
+    /** JEM entities skipped by the chunk-based visibility are drawn before the block entities. */
+    @Inject(
+        method = "renderEntities(Lnet/minecraft/entity/Entity;Lnet/minecraft/client/render/Culler;F)V",
+        at = @At(value = "INVOKE_STRING",
+            target = "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V",
+            args = "ldc=blockentities"))
+    private void artemis$renderMissedEntities(Entity camera, Culler culler, float tickDelta, CallbackInfo ci) {
+        CustomModelRenderer.renderMissed(camera, culler, tickDelta);
+    }
 
     @Inject(method = "shouldRenderEntityOutlines", at = @At("HEAD"), cancellable = true)
     private void artemis$glowOutlines(CallbackInfoReturnable<Boolean> cir) {
