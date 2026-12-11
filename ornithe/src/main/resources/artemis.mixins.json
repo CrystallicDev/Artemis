@@ -5,9 +5,11 @@
   "compatibilityLevel": "JAVA_8",
   "client": [
     "ClientPlayNetworkHandlerMixin",
+    "EntityRenderDispatcherAccessor",
     "GameGuiMixin",
     "GameRendererMixin",
-    "LivingEntityRendererMixin"
+    "LivingEntityRendererMixin",
+    "WorldRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

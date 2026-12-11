@@ -31,6 +31,10 @@ public final class GlowState {
         GLOWING.clear();
     }
 
+    public static java.util.Set<java.util.UUID> glowingUuids() {
+        return new java.util.HashSet<>(GLOWING.keySet());
+    }
+
     public static boolean isGlowing(UUID player) {
         return GLOWING.containsKey(player);
     }
