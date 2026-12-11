@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import fr.natsu.artemis.render.BeamRenderer;
+import fr.natsu.artemis.render.GlowRenderer;
 import fr.natsu.artemis.render.BorderRenderer;
 import fr.natsu.artemis.render.HologramRenderer;
 import fr.natsu.artemis.render.MarkerRenderer;
@@ -27,6 +28,7 @@ public abstract class GameRendererMixin {
             target = "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V",
             args = "ldc=hand"))
     private void artemis$renderWorldLast(int pass, float tickDelta, long endTime, CallbackInfo ci) {
+        GlowRenderer.render(tickDelta);
         BeamRenderer.render();
         BorderRenderer.render();
         WaypointRenderer.render();
