@@ -18,6 +18,7 @@ public final class HologramRenderer {
 
     private static final float TEXT_SCALE = 0.02666667F;
     private static final float LINE_SPACING_PX = 0.25F / TEXT_SCALE;
+    private static final double LUNAR_Y_OFFSET = 1.0D;
     private static final double MAX_RENDER_DIST_SQ = 16384.0D;
 
     @SubscribeEvent
@@ -52,7 +53,7 @@ public final class HologramRenderer {
         int count = hologram.lines.size();
 
         GL11.glPushMatrix();
-        GL11.glTranslated(dx, dy, dz);
+        GL11.glTranslated(dx, dy + LUNAR_Y_OFFSET, dz);
         GL11.glNormal3f(0.0F, 1.0F, 0.0F);
         GL11.glRotatef(-mc.getRenderManager().playerViewY, 0.0F, 1.0F, 0.0F);
         GL11.glRotatef(mc.getRenderManager().playerViewX, 1.0F, 0.0F, 0.0F);
