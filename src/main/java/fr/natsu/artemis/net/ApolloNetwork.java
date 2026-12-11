@@ -27,9 +27,6 @@ public final class ApolloNetwork {
     private static final String REGISTER_SEPARATOR = String.valueOf((char) 0);
 
     private final Map<String, ApolloPacketHandler> handlers = new ConcurrentHashMap<>();
-    private final java.util.Set<String> passedToLunar = java.util.Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
-
-    private boolean logAllIncoming = true;
 
     private ApolloNetwork() {
     }
@@ -40,10 +37,6 @@ public final class ApolloNetwork {
 
     public void register(String messageType, ApolloPacketHandler handler) {
         this.handlers.put(messageType, handler);
-    }
-
-    public void setLogAllIncoming(boolean logAllIncoming) {
-        this.logAllIncoming = logAllIncoming;
     }
 
     @SubscribeEvent
@@ -81,8 +74,6 @@ public final class ApolloNetwork {
         }
         String type = ApolloProtocol.messageType(any.getTypeUrl());
         if (!type.startsWith(GlowModule.MESSAGE_PREFIX) && !type.startsWith(VignetteModule.MESSAGE_PREFIX)) {
-            if (this.passedToLunar.add(type)) {
-            }
             return false;
         }
         this.handleIncoming(payload);
@@ -99,9 +90,6 @@ public final class ApolloNetwork {
         }
 
         String type = ApolloProtocol.messageType(any.getTypeUrl());
-
-        if (this.logAllIncoming) {
-        }
 
         ApolloPacketHandler handler = this.handlers.get(type);
         if (handler == null) {

@@ -1,0 +1,47 @@
+plugins {
+    id "net.fabricmc.fabric-loom-remap" version "${loom_version}"
+    id "ploceus" version "${ploceus_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+ploceus {
+    // Generation 2 d'intermediary : celle de l'instance 1.8.9 de OneClient
+    // (net.ornithemc:calamus-intermediary-gen2). Les jars gen1 et gen2 ne se melangent pas.
+    setIntermediaryGeneration(2)
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings ploceus.featherMappings(project.feather_build)
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Apollo parle le channel `lunar:apollo` en messages google.protobuf.Any ;
+    // protobuf-java est du Java pur, embarque en jar-in-jar.
+    implementation "com.google.protobuf:protobuf-java:${project.protobuf_version}"
+    include "com.google.protobuf:protobuf-java:${project.protobuf_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": inputs.properties.version
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = 8
+}

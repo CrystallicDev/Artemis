@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "artemis",
+  "version": "${version}",
+  "name": "Artemis",
+  "description": "Apollo (Lunar Client server API) bridge for Minecraft 1.8.9 on Ornithe.",
+  "authors": ["Natsu"],
+  "license": "ARR",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["fr.natsu.artemis.ArtemisOrnithe"]
+  },
+  "mixins": ["artemis.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.8.9"
+  }
+}
