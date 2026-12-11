@@ -5,9 +5,13 @@ import org.apache.logging.log4j.Logger;
 
 import fr.natsu.artemis.module.beam.BeamModule;
 import fr.natsu.artemis.module.border.BorderModule;
+import fr.natsu.artemis.module.cooldown.CooldownModule;
 import fr.natsu.artemis.module.glow.GlowModule;
 import fr.natsu.artemis.module.hologram.HologramModule;
+import fr.natsu.artemis.module.marker.MarkerModule;
 import fr.natsu.artemis.module.nametag.NametagModule;
+import fr.natsu.artemis.module.notification.NotificationModule;
+import fr.natsu.artemis.module.team.TeamModule;
 import fr.natsu.artemis.module.waypoint.WaypointModule;
 import fr.natsu.artemis.net.ApolloBridge;
 import net.fabricmc.api.ClientModInitializer;
@@ -25,6 +29,10 @@ public final class ArtemisOrnithe implements ClientModInitializer {
         HologramModule.register(network);
         BeamModule.register(network);
         BorderModule.register(network);
-        LOGGER.info("[Artemis] Ornithe port initialised - Glow/Waypoint/Nametag/Hologram/Beam/Border + Apollo bridge");
+        CooldownModule.register(network);
+        TeamModule.register(network);
+        MarkerModule.register(network);
+        NotificationModule.register(network);
+        LOGGER.info("[Artemis] Ornithe port initialised - 10 Apollo module states + bridge");
     }
 }

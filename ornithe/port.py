@@ -22,6 +22,14 @@ FILES = [
     "module/beam/BeamState.java",
     "module/border/BorderModule.java",
     "module/border/BorderState.java",
+    "module/cooldown/CooldownModule.java",
+    "module/cooldown/CooldownState.java",
+    "module/team/TeamModule.java",
+    "module/team/TeamState.java",
+    "module/marker/MarkerModule.java",
+    "module/marker/MarkerState.java",
+    "module/notification/NotificationModule.java",
+    "module/notification/NotificationState.java",
 ]
 
 REPLACEMENTS = [
@@ -29,6 +37,11 @@ REPLACEMENTS = [
     ("Artemis.LOGGER", "ArtemisOrnithe.LOGGER"),
     ("import fr.natsu.artemis.net.ApolloNetwork;", "import fr.natsu.artemis.net.ApolloBridge;"),
     ("ApolloNetwork", "ApolloBridge"),
+    # API Feather : memes FQN pour Item/ItemStack, seuls les lookups et les identifiants changent.
+    ("Item.getByNameOrId(", "Item.byKey("),
+    ("Item.getItemById(", "Item.byId("),
+    ("import net.minecraft.util.ResourceLocation;", "import net.minecraft.resource.Identifier;"),
+    ("ResourceLocation", "Identifier"),
 ]
 
 
