@@ -16,6 +16,12 @@ FILES = [
     "module/nametag/NametagModule.java",
     "module/nametag/NametagState.java",
     "module/nametag/AdventureText.java",
+    "module/hologram/HologramModule.java",
+    "module/hologram/HologramState.java",
+    "module/beam/BeamModule.java",
+    "module/beam/BeamState.java",
+    "module/border/BorderModule.java",
+    "module/border/BorderState.java",
 ]
 
 REPLACEMENTS = [
